@@ -1,0 +1,180 @@
+@import "tailwindcss";
+
+@theme {
+  --color-primary: #0a0a0c;
+  --color-accent: #0077ff;
+  --color-accent-dark: #0052ff;
+  --color-bg-dark: #ffffff;
+  --color-card-dark: #fafafc;
+  --color-border-dark: #e5e8f0;
+  --font-orbitron: "Orbitron", "Segoe UI", system-ui, sans-serif;
+  --font-sans: "Inter", "Segoe UI", system-ui, sans-serif;
+}
+
+:root {
+  --background: #ffffff;
+  --foreground: #0a0a0c;
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans), sans-serif;
+  overflow-x: hidden;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #ffffff;
+}
+::-webkit-scrollbar-thumb {
+  background: #e5e8f0;
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #0077ff;
+}
+
+/* Glassmorphism Utilities (White Theme) */
+.glass {
+  background: rgba(255, 255, 255, 0.75);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(0, 0, 0, 0.06);
+  box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.04);
+}
+
+.glass-accent {
+  background: rgba(0, 119, 255, 0.02);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(0, 119, 255, 0.12);
+}
+
+/* Glowing Animations */
+.glow-blue {
+  box-shadow: 0 0 35px rgba(0, 119, 255, 0.08);
+}
+
+.glow-blue-lg {
+  box-shadow: 0 0 55px rgba(0, 119, 255, 0.15);
+}
+
+.text-glow {
+  text-shadow: 0 0 10px rgba(0, 119, 255, 0.3);
+}
+
+.text-glow-white {
+  text-shadow: 0 0 15px rgba(10, 10, 12, 0.1);
+}
+
+/* Keyframes */
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0px) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-15px) rotate(2deg);
+  }
+}
+
+@keyframes pulse-slow {
+  0%, 100% {
+    opacity: 0.2;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.5;
+    transform: scale(1.05);
+  }
+}
+
+@keyframes scanline {
+  0% {
+    transform: translateY(-100%);
+  }
+  100% {
+    transform: translateY(100%);
+  }
+}
+
+@keyframes spin-slow {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes bg-grid {
+  0% {
+    background-position: 0 0;
+  }
+  100% {
+    background-position: 40px 40px;
+  }
+}
+
+/* Custom Animation Classes */
+.animate-float {
+  animation: float 6s ease-in-out infinite;
+}
+
+.animate-pulse-slow {
+  animation: pulse-slow 8s ease-in-out infinite;
+}
+
+.animate-spin-slow {
+  animation: spin-slow 25s linear infinite;
+}
+
+/* Background grid (White Theme) */
+.tech-grid {
+  background-image: 
+    linear-gradient(to right, rgba(0, 119, 255, 0.02) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(0, 119, 255, 0.02) 1px, transparent 1px);
+  background-size: 40px 40px;
+  animation: bg-grid 20s linear infinite;
+}
+
+/* Hologram scanline effect */
+.hologram-scan {
+  position: relative;
+  overflow: hidden;
+}
+
+.hologram-scan::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(
+    to bottom,
+    transparent 0%,
+    rgba(0, 119, 255, 0.03) 10%,
+    rgba(0, 119, 255, 0.06) 20%,
+    transparent 30%
+  );
+  animation: scanline 4s linear infinite;
+  pointer-events: none;
+}
+
+/* Custom mouse follower trail style */
+.cursor-trail {
+  mix-blend-mode: multiply;
+}
+
+/* Neumorphic button highlights (White Theme) */
+.neu-inset {
+  box-shadow: inset 2px 2px 5px rgba(0, 0, 0, 0.05), inset -2px -2px 5px rgba(255, 255, 255, 0.9);
+}
+
+.neu-out {
+  box-shadow: 5px 5px 15px rgba(0, 0, 0, 0.02), -5px -5px 15px rgba(255, 255, 255, 0.8);
+}
